@@ -1,0 +1,53 @@
+{
+  "camera": "LEICA X-U (Typ 113)",
+  "source": "0376066650",
+  "bitDepth": 12,
+  "whiteLevel": 4095,
+  "blackLevel": 0,
+  "blackLevels": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "cfa": "RGBG",
+  "pattern": [
+    [
+      0,
+      1
+    ],
+    [
+      3,
+      2
+    ]
+  ],
+  "patternLabel": "RGGB",
+  "sensor": [
+    4944,
+    3278
+  ],
+  "frame": [
+    1000,
+    663
+  ],
+  "window": {
+    "x": 1040,
+    "y": 1680,
+    "w": 120,
+    "h": 60
+  },
+  "marker": [
+    210.36,
+    339.79,
+    24.27,
+    12.14
+  ],
+  "cameraWb": [
+    2.37109,
+    1.0,
+    1.64453,
+    0.0
+  ],
+  "dnMin": 30,
+  "dnMax": 4095
+}

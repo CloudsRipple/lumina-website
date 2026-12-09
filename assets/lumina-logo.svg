@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Lumina App Icon 04 - Medium-Format Camera Body with L Reticle (Pure Line)</title>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 中画幅方正金属机身 -->
+    <rect x="280" y="324" width="464" height="396" rx="60" stroke-width="32"/>
+    <!-- 顶部折叠腰平取景遮光罩 -->
+    <path d="M 356 324 L 376 280 A 16 16 0 0 1 391 272 H 633 A 16 16 0 0 1 648 280 L 668 324" stroke-width="28"/>
+    <!-- 机身右侧机械快门触发键 -->
+    <path d="M 744 424 H 770 A 12 12 0 0 1 782 436 V 476 A 12 12 0 0 1 770 488 H 744" stroke-width="28"/>
+    <!-- 大口径中画幅镜筒与内部 Lumina L 型对焦屏标线 -->
+    <circle cx="512" cy="522" r="134" stroke-width="32"/>
+    <path d="M 462 466 V 562 A 12 12 0 0 0 474 574 H 566" stroke-width="28"/>
+    <path d="M 538 466 H 566 V 494" stroke-width="26"/>
+  </g>
+</svg>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Lumina — 光学图像查看器</title>
+  <meta name="description" content="Lumina：直读相机与手机 RAW，呈现 RGBA16F 线性光 Ultra HDR、高 ISO 纯净降噪与原生拜耳 MTF 真值，100% 本地离线。" />
+  <link rel="icon" type="image/svg+xml" href="./assets/lumina-logo.svg" />
+  <script type="module" crossorigin src="./assets/index-QPbKx0T0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-h1oJ8Fu6.css">
+</head>
+<body>
+  <a class="skip-link" href="#top" data-i18n="skip.main">跳至正文</a>
+
+  <div class="site-shell">
+    <header class="top-nav">
+      <div class="container top-nav-inner">
+        <a class="brand-mark" href="#top">
+          <span class="brand-icon-box">
+            <img src="./assets/lumina-logo.svg" alt="Lumina" />
+          </span>
+          <span>Lumina</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <span class="nav-pill-marker" data-nav-marker aria-hidden="true"></span>
+          <a href="#deck" data-i18n="nav.deck">管线</a>
+          <a href="#denoise" data-i18n="nav.denoise">降噪</a>
+          <a href="#interface" data-i18n="nav.interface">界面</a>
+          <a href="#lab" data-i18n="nav.lab">像素台</a>
+          <a href="#features" data-i18n="nav.features">特性</a>
+        </nav>
+
+        <div class="nav-controls">
+          <button type="button" class="ctrl-chip" data-toggle-theme>深色</button>
+          <button type="button" class="ctrl-chip" data-toggle-lang>EN</button>
+        </div>
+      </div>
+      <nav class="mobile-subnav" aria-label="Mobile sections">
+        <a href="#deck" data-i18n="nav.deck">管线</a>
+        <a href="#denoise" data-i18n="nav.denoise">降噪</a>
+        <a href="#interface" data-i18n="nav.interface">界面</a>
+        <a href="#lab" data-i18n="nav.lab">像素台</a>
+        <a href="#features" data-i18n="nav.features">特性</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Act 1: Hero — Left-Anchor Salience + Interactive SDR/HDR Monolith -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-clean" data-i18n="hero.eyebrow">跨平台光学图像查看器 · 100% 离线</div>
+            <h1 class="hero-title">
+              <span class="hero-line" data-i18n="hero.h1a">看见像素的</span>
+              <span class="hero-line accent-text" data-i18n="hero.h1b">光学真相</span>
+            </h1>
+            <p class="hero-lead" data-i18n="hero.lead">
+              隔离进程完整解包 RAW，统一线性光 Ultra HDR，直出原生拜耳与 MTF 真值。
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#denoise" data-i18n="hero.cta1">实拍降噪对比</a>
+              <a class="btn-secondary" href="#interface" data-i18n="hero.cta2">浏览最新界面</a>
+            </div>
+            <div class="hero-telemetry">
+              <div class="stat-hairline">
+                <strong class="tabular" data-i18n="hero.s1v">RGBA16F</strong>
+                <span data-i18n="hero.s1l">线性光 HDR</span>
+              </div>
+              <div class="stat-hairline">
+                <strong class="tabular" data-i18n="hero.s2v">0 DN</strong>
+                <span data-i18n="hero.s2l">拜耳零偏差</span>
+              </div>
+              <div class="stat-hairline">
+                <strong class="tabular" data-i18n="hero.s3v">100%</strong>
+                <span data-i18n="hero.s3l">隔离沙箱离线</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-monolith" data-hero-visual>
+            <div class="monolith-topbar">
+              <span class="monolith-file tabular" data-hero-file>IMG_5DSR_0034.CR2 · 37.6 MP</span>
+              <span class="monolith-hdr-pill tabular" data-hero-hdr-badge>HDR 3.8× · 771 nits</span>
+            </div>
+
+            <div class="hero-split-stage" data-hero-split-stage role="region" aria-label="SDR vs Ultra HDR Comparison">
+              <img class="split-img split-img-sdr" data-hero-img-sdr src="./assets/photos/hero-alps-hdr.jpg" alt="Chiemgau Alps Golden Sunrise SDR" />
+              <div class="split-hdr-layer" data-hero-hdr-clip>
+                <img class="split-img split-img-hdr" data-hero-img-hdr src="./assets/photos/hero-alps-hdr.jpg" alt="Chiemgau Alps Golden Sunrise Ultra HDR" />
+              </div>
+              <div class="split-divider" data-hero-divider>
+                <span class="split-handle" aria-hidden="true">⇔</span>
+              </div>
+              <span class="split-tag split-tag-left" data-i18n="hero.splitSdr">SDR 1.0×</span>
+              <span class="split-tag split-tag-right">Ultra HDR</span>
+            </div>
+
+            <div class="monolith-exif-row">
+              <span class="tabular" data-hero-exif>Canon EOS 5DS R · 35mm f/10 1/1250s ISO 800</span>
+            </div>
+
+            <div class="hero-filmstrip" data-hero-filmstrip></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Act 2: 7-Layer Spectral Card Deck (Real RAW + Xiaomi 15 Denoise Specimen) -->
+      <section class="section reveal" id="deck">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker tabular" data-i18n="deck.kicker">01 / 光学管线</div>
+            <h2 data-i18n="deck.h2">七层管线，像素真值直出</h2>
+            <p class="section-sub" data-i18n="deck.sub">00 原图锚定左侧，滑动切换退化溯源（-1/-2/-3）与计算进化（+1/+2/+3）。</p>
+          </div>
+
+          <div class="surface-card deck-shell" data-spectral-deck>
+            <div class="deck-toolbar">
+              <div class="deck-toolbar-left">
+                <button type="button" class="deck-origin-badge" data-deck-origin>
+                  <span class="deck-origin-square"></span>
+                  <span data-i18n="deck.originBtn">回到 00 原图</span>
+                </button>
+                <div class="deck-filter-group">
+                  <button type="button" class="deck-filter-btn is-active" data-deck-filter="all" data-i18n="deck.fAll">全部</button>
+                  <button type="button" class="deck-filter-btn" data-deck-filter="degrade" data-i18n="deck.fDegrade">退化</button>
+                  <button type="button" class="deck-filter-btn" data-deck-filter="evolve" data-i18n="deck.fEvolve">进化</button>
+                </div>
+              </div>
+              <div class="deck-specimens" data-deck-specimens></div>
+            </div>
+
+            <div class="deck-readout">
+              <div class="deck-readout-row">
+                <span class="deck-layer-tag tabular" data-deck-code>01 / 07 · 原图</span>
+                <h3 data-deck-title>原图 · Camera Baseline</h3>
+              </div>
+              <p data-deck-desc>拍摄白平衡与相机矩阵直出，完整展开有效像素，放大不糊。</p>
+            </div>
+
+            <div class="deck-stage" data-deck-stage></div>
+            <div class="deck-scrubber" data-deck-scrubber></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Act 3: Real Xiaomi 15 ISO 3192 DNG vs Single-Frame Denoise Comparison -->
+      <section class="section reveal" id="denoise">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker tabular" data-i18n="denoise.kicker">02 / 降噪实拍对比</div>
+            <h2 data-i18n="denoise.h2">ISO 3192 暗光原片，单帧纯净降噪</h2>
+            <p class="section-sub" data-i18n="denoise.sub">真实 Xiaomi 15 DNG（1/2500s · ISO 3192）原片解码与单帧降噪逐像素对照。</p>
+          </div>
+
+          <article class="surface-card denoise-card" data-denoise-bench>
+            <div class="denoise-head">
+              <div class="denoise-head-left">
+                <h3 class="tabular">IMG_20261208_001128.dng</h3>
+                <span class="lab-badge is-cyan tabular" data-denoise-badge>局部 2.5× · 暗光文字与灰阶</span>
+              </div>
+              <div class="deck-filter-group denoise-mode-group" role="tablist" aria-label="Denoise comparison zoom mode">
+                <button type="button" class="deck-filter-btn is-active" data-denoise-mode="crop">2.5× 细节放大</button>
+                <button type="button" class="deck-filter-btn" data-denoise-mode="full">全画面原构图</button>
+              </div>
+            </div>
+
+            <div class="denoise-stage" data-denoise-stage role="slider" tabindex="0"
+                 aria-label="RAW 未降噪与纯净降噪分界线"
+                 aria-valuemin="6" aria-valuemax="94" aria-valuenow="52">
+              <img class="denoise-img" data-denoise-raw src="./assets/denoise/raw-crop.jpg" alt="IMG_20261208_001128.dng Raw Un-denoised Decode" />
+              <div class="denoise-clip" data-denoise-clip>
+                <img class="denoise-img" data-denoise-clean src="./assets/denoise/clean-crop.jpg" alt="IMG_20261208_001128.dng Single-Frame Clean Denoise" />
+              </div>
+              <div class="split-divider denoise-divider" data-denoise-divider>
+                <span class="split-handle" aria-hidden="true">⇔</span>
+              </div>
+              <span class="split-tag split-tag-left" data-i18n="denoise.tagRaw">RAW 未降噪 · ISO 3192</span>
+              <span class="split-tag split-tag-right is-clean" data-i18n="denoise.tagClean">纯净降噪 · Clean</span>
+            </div>
+
+            <div class="denoise-hud tabular">
+              <div>
+                <small data-i18n="denoise.m1">亮度噪点 σ</small>
+                <strong data-denoise-luma>17.02 → 3.44</strong>
+              </div>
+              <div>
+                <small data-i18n="denoise.m2">色度噪点 σ</small>
+                <strong data-denoise-chroma>16.16 → 0.40</strong>
+              </div>
+              <div>
+                <small data-i18n="denoise.m3">彩噪抑制</small>
+                <strong class="is-accent" data-denoise-chroma-gain>+32.1 dB</strong>
+              </div>
+              <div>
+                <small data-i18n="denoise.m4">灰阶/暗部提纯</small>
+                <strong class="is-cyan" data-denoise-shadow-gain>+35.3 dB</strong>
+              </div>
+            </div>
+
+            <div class="pbench-meta tabular">
+              <span>Xiaomi 15 · 23mm f/1.62 1/2500s ISO 3192 · 10-bit RGGB · 4096×3072</span>
+              <span>BL 64 · WL 1023 · Alignment dx=0 dy=1 (r=0.895)</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Act 4: Latest Cross-Platform UI Showcase (Android Core + Real Indexing + Real Windows Desktop) -->
+      <section class="section reveal" id="interface">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker tabular" data-i18n="ui.kicker">03 / 最新应用界面</div>
+            <h2 data-i18n="ui.h2">双端统一，为影像而生的现代界面</h2>
+            <p class="section-sub" data-i18n="ui.sub">移动端 Liquid Glass 液态玻璃与端侧 NPU 智能索引；Windows 独立 Rust 工作站支持长按空格速览与专业检索打标。</p>
+          </div>
+
+          <!-- Block A: Latest Android Core UI (3 Phones) -->
+          <div class="ui-showcase-grid">
+            <!-- Screen 01: Latest Gallery Wall + Glasmio Split Liquid Glass Bottom Bar -->
+            <figure class="ui-device-item">
+              <div class="ui-phone">
+                <div class="ui-screen ui-screen-gallery">
+                  <div class="ui-statusbar tabular">
+                    <span>09:41</span>
+                    <span class="ui-status-right">5G · 120Hz</span>
+                  </div>
+
+                  <div class="ui-v2-topbar">
+                    <div class="ui-v2-title-row">
+                      <strong data-i18n="ui.s1Title">照片</strong>
+                      <span class="ui-v2-count tabular">33,885</span>
+                    </div>
+                    <div class="ui-v2-actions">
+                      <div class="ui-scope-seg">
+                        <span data-i18n="ui.scopeAll">全部</span>
+                        <span class="is-on" data-i18n="ui.scopeCam">相机</span>
+                      </div>
+                      <span class="ui-v2-icon" aria-hidden="true">⇅</span>
+                      <span class="ui-v2-icon" aria-hidden="true">+</span>
+                    </div>
+                  </div>
+
+                  <div class="ui-v2-section-bar">
+                    <strong data-i18n="ui.today">今天</strong>
+                    <span data-i18n="ui.camSource">相机 · 12 RAW</span>
+                  </div>
+
+                  <div class="ui-v2-grid">
+                    <div class="ui-v2-tile"><img src="./assets/denoise/clean-full.jpg" alt="Xiaomi 15 Denoise" /><span>DNG</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/hero-alps-hdr.jpg" alt="Alps HDR" /><span class="is-hdr">HDR</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/prism-tower-night.jpg" alt="Prism Tower" /><span>CR2</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/glacier-peaks.jpg" alt="Glacier Peaks" /><span>ARW</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/bee-eater-macro.jpg" alt="Bee-Eater" /><span>ARW</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/facade-grid.jpg" alt="Facade Grid" /><span>NEF</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/marina-twilight.jpg" alt="Marina Bay" /><span class="is-hdr">HDR</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/karst-mist.jpg" alt="Karst Mist" /><span>DNG</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/mediterranean-dawn.jpg" alt="Mediterranean Dawn" /><span>NEF</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/leica-elmarit.jpg" alt="Leica M" /><span>DNG</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/deck/original.jpg" alt="Chateau RAW" /><span>DNG</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/bench/pb_decoded.webp" alt="LEICA X-U RAW" /><span>DNG</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/hero-alps-hdr.jpg" alt="Alps HDR" /><span class="is-hdr">HDR</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/marina-twilight.jpg" alt="Marina Bay" /><span>ARW</span></div>
+                    <div class="ui-v2-tile"><img src="./assets/photos/karst-mist.jpg" alt="Karst Mist" /><span>DNG</span></div>
+                  </div>
+
+                  <!-- Glasmio Split Liquid Glass Bottom Bar + Detached Search Orb -->
+                  <div class="ui-liquid-dock">
+                    <div class="ui-liquid-pill">
+                      <span class="is-droplet" data-i18n="ui.tabPhotos">照片</span>
+                      <span data-i18n="ui.tabAlbums">相册</span>
+                      <span data-i18n="ui.tabSettings">设置</span>
+                    </div>
+                    <div class="ui-liquid-search-orb" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <circle cx="7" cy="7" r="4.5" /><line x1="10.5" y1="10.5" x2="14" y2="14" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>
+                <strong data-i18n="ui.cap1t">01 · 液态玻璃照片墙</strong>
+                <span data-i18n="ui.cap1s">莫奈动态取色 · 3万+图库 · 端侧 NPU 搜图</span>
+              </figcaption>
+            </figure>
+
+            <!-- Screen 02: Latest 3D Fanned Optical Hand-of-Cards Viewer -->
+            <figure class="ui-device-item is-featured">
+              <div class="ui-phone">
+                <div class="ui-screen ui-screen-deck-v2">
+                  <div class="ui-statusbar is-light-text tabular">
+                    <span>09:41</span>
+                    <span class="ui-status-right">HDR 3.8×</span>
+                  </div>
+
+                  <div class="ui-viewer-top-v2">
+                    <span class="ui-glass-orb" aria-hidden="true">‹</span>
+                    <span class="ui-stack-axis-pill" data-i18n="ui.stackHint">退化 ← 00 原图 → 进化</span>
+                    <div class="ui-viewer-top-right">
+                      <span class="ui-glass-orb" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                          <line x1="2.5" y1="5" x2="13.5" y2="5"/><circle cx="6" cy="5" r="1.4" fill="currentColor"/>
+                          <line x1="2.5" y1="11" x2="13.5" y2="11"/><circle cx="10.5" cy="11" r="1.4" fill="currentColor"/>
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Hand-of-Cards 3D Fanned Optical Stack -->
+                  <div class="ui-hand-stage">
+                    <div class="ui-fan-card is-far-left">
+                      <img src="./assets/denoise/bayer-rggb.jpg" alt="Native RGGB Bayer" />
+                    </div>
+                    <div class="ui-fan-card is-left">
+                      <img src="./assets/denoise/m2-mono.jpg" alt="M2 Channel-Equalized Mono" />
+                      <span class="ui-fan-badge">-1 M2</span>
+                    </div>
+                    <div class="ui-fan-card is-right">
+                      <img src="./assets/photos/hero-alps-hdr.jpg" alt="Ultra HDR Layer" />
+                      <span class="ui-fan-badge is-hdr">+2 HDR</span>
+                    </div>
+                    <div class="ui-fan-card is-center">
+                      <div class="ui-fan-center-head">
+                        <span class="ui-fan-code">+1</span>
+                        <strong data-i18n="ui.layerClean">纯净降噪</strong>
+                        <span class="ui-fan-meta tabular">ISO 3192</span>
+                      </div>
+                      <div class="ui-fan-center-img">
+                        <img src="./assets/denoise/clean-full.jpg" alt="Xiaomi 15 Optical Clean Card" />
+                      </div>
+                      <div class="ui-fan-center-foot tabular">
+                        <span>Xiaomi 15 · 10-bit DNG</span>
+                        <span>+32.1 dB</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Layer Axis Scrubber (-3..00..+3) -->
+                  <div class="ui-axis-scrubber tabular">
+                    <span>-3</span>
+                    <span>-2</span>
+                    <span>-1</span>
+                    <span class="is-origin">00</span>
+                    <span class="is-active">+1</span>
+                    <span>+2</span>
+                    <span>+3</span>
+                  </div>
+                </div>
+              </div>
+              <figcaption>
+                <strong data-i18n="ui.cap2t">02 · 3D 光学图层手牌</strong>
+                <span data-i18n="ui.cap2s">上滑展开退化/进化扇形栈 · 原比例零裁切</span>
+              </figcaption>
+            </figure>
+
+            <!-- Screen 03: Latest iOS-Style Non-Destructive Photo Editor -->
+            <figure class="ui-device-item">
+              <div class="ui-phone">
+                <div class="ui-screen ui-screen-editor-v2">
+                  <div class="ui-statusbar is-light-text tabular">
+                    <span>09:41</span>
+                    <span class="ui-status-right">RAW · XMP</span>
+                  </div>
+
+                  <div class="ui-ed-topbar">
+                    <span class="ui-glass-orb" aria-hidden="true">✕</span>
+                    <span class="ui-ed-auto-pill" data-i18n="ui.edAuto">自动</span>
+                    <span class="ui-ed-save-pill" aria-hidden="true">✓</span>
+                  </div>
+
+                  <div class="ui-ed-preview">
+                    <img src="./assets/photos/hero-alps-hdr.jpg" alt="Non-destructive Photo Editor Preview" />
+                    <span class="ui-ed-style-tag" data-i18n="ui.edStyle">浓郁对比 · 55%</span>
+                  </div>
+
+                  <!-- 2D Tone x Color Interactive Pad -->
+                  <div class="ui-ed-panel">
+                    <div class="ui-ed-pad">
+                      <div class="ui-ed-pad-grid"></div>
+                      <div class="ui-ed-pad-dot"></div>
+                      <span class="ui-ed-pad-lbl is-tl" data-i18n="ui.edTone">色调 +12</span>
+                      <span class="ui-ed-pad-lbl is-br" data-i18n="ui.edColor">色彩 +18</span>
+                    </div>
+
+                    <!-- Tick Ruler Slider -->
+                    <div class="ui-ed-ruler" aria-hidden="true">
+                      <div class="ui-ed-ruler-ticks"></div>
+                      <div class="ui-ed-ruler-active"></div>
+                      <div class="ui-ed-ruler-needle"></div>
+                    </div>
+
+                    <div class="ui-ed-tabs">
+                      <span class="is-active" data-i18n="ui.edTabPalette">调色盘</span>
+                      <span data-i18n="ui.edTabAdjust">调整</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>
+                <strong data-i18n="ui.cap3t">03 · 无损调色工作台</strong>
+                <span data-i18n="ui.cap3s">2D 色调色彩盘 · 刻度尺旋钮 · 零改原片</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Block B: Real Android On-Device Smart Indexing Screenshots (NPU + Gated OCR) -->
+          <div class="surface-card ui-index-card">
+            <div class="ui-index-copy">
+              <div class="section-kicker tabular" data-i18n="idx.kicker">端侧智能索引 · 真机实拍</div>
+              <h3 data-i18n="idx.h3">NPU 视觉向量 + 门控中文 OCR，全程离线</h3>
+              <p data-i18n="idx.body">
+                两阶段管线完全在本地运行，样片永不上传云端。阶段一调用移动端 NPU 跑通 MobileCLIP2-S2 生成视觉向量；阶段二仅对含文字与文档类照片触发离线 OCR，自动聚类并支持暂停与后台续跑。
+              </p>
+              <div class="ui-index-stats tabular">
+                <div class="stat-hairline">
+                  <strong data-i18n="idx.s1v">169 张/秒</strong>
+                  <span data-i18n="idx.s1l">MobileCLIP2-S2 · NPU</span>
+                </div>
+                <div class="stat-hairline">
+                  <strong>4,741</strong>
+                  <span data-i18n="idx.s2l">视觉向量本地入库</span>
+                </div>
+                <div class="stat-hairline">
+                  <strong data-i18n="idx.s3v">19 类</strong>
+                  <span data-i18n="idx.s3l">自动画面聚类与 OCR</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ui-index-phones">
+              <figure class="ui-real-phone-item">
+                <div class="ui-real-phone">
+                  <img src="./assets/screenshots/android-index-npu.jpg" alt="Lumina Android 端侧智能索引阶段一：MobileCLIP2-S2 NPU 视觉向量索引 169 张/秒" loading="lazy" />
+                </div>
+                <figcaption>
+                  <strong data-i18n="idx.cap1t">阶段 1/2 · NPU 视觉向量索引</strong>
+                  <span data-i18n="idx.cap1s">MobileCLIP2-S2 · 169 张/秒实时索引</span>
+                </figcaption>
+              </figure>
+
+              <figure class="ui-real-phone-item">
+                <div class="ui-real-phone">
+                  <img src="./assets/screenshots/android-index-ocr.jpg" alt="Lumina Android 端侧智能索引阶段二：4741 张视觉索引完成，门控中文 OCR 进行中" loading="lazy" />
+                </div>
+                <figcaption>
+                  <strong data-i18n="idx.cap2t">阶段 2/2 · 门控文字 OCR</strong>
+                  <span data-i18n="idx.cap2s">仅识别文字候选图 · 自动发现 19 类画面</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Block C: Real Windows Desktop Screenshots (Interactive 3-Shot Showcase) -->
+          <div class="surface-card ui-desktop-card" data-win-gallery>
+            <div class="ui-desktop-head">
+              <div>
+                <div class="section-kicker tabular" data-i18n="win.kicker">Windows 电脑端 · 实机截图</div>
+                <h3 data-i18n="win.h3">独立桌面工作站，专业检索、打标与长按空格速览</h3>
+              </div>
+              <div class="deck-filter-group ui-win-tabs" role="tablist" aria-label="Windows desktop views">
+                <button type="button" class="deck-filter-btn is-active" data-win-pick="loupe" data-i18n="win.t1">长按空格预览</button>
+                <button type="button" class="deck-filter-btn" data-win-pick="dense" data-i18n="win.t2">高密图库与搜索</button>
+                <button type="button" class="deck-filter-btn" data-win-pick="grid" data-i18n="win.t3">网格与靶标检视</button>
+              </div>
+            </div>
+
+            <div class="ui-win-stage">
+              <img data-win-main src="./assets/screenshots/win-loupe-space.jpg" alt="Lumina Windows 桌面端：长按空格预览、7 光学通道、RGB 直方图与像素探针" />
+            </div>
+
+            <div class="ui-win-caption-row">
+              <strong data-win-title data-i18n="win.c1t">长按空格预览 · 7 光学通道与实时直方图</strong>
+              <span data-win-desc data-i18n="win.c1d">按住空格瞬时弹出高清大图、松手即回图库；顶部直切 -3 DN 至 +3 锐化，底部支持前后对比、HDR 对比与像素探针。</span>
+            </div>
+
+            <div class="ui-win-thumbs">
+              <button type="button" class="ui-win-thumb is-active" data-win-pick="loupe">
+                <div class="ui-win-thumb-img">
+                  <img src="./assets/screenshots/win-loupe-space.jpg" alt="Windows 长按空格预览" loading="lazy" />
+                </div>
+                <span data-i18n="win.thumb1">01 · 长按空格预览</span>
+              </button>
+
+              <button type="button" class="ui-win-thumb" data-win-pick="dense">
+                <div class="ui-win-thumb-img">
+                  <img src="./assets/screenshots/win-library-dense.jpg" alt="Windows 高密图库与高级搜索" loading="lazy" />
+                </div>
+                <span data-i18n="win.thumb2">02 · 高密图库与专业检索</span>
+              </button>
+
+              <button type="button" class="ui-win-thumb" data-win-pick="grid">
+                <div class="ui-win-thumb-img">
+                  <img src="./assets/screenshots/win-library-grid.jpg" alt="Windows 大图网格与 ISO 12233 靶标" loading="lazy" />
+                </div>
+                <span data-i18n="win.thumb3">03 · 网格浏览与光学靶标</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Act 5: True 1:1 12-bit Bayer Pixel Bench (Single Unduplicated Focus) -->
+      <section class="section reveal" id="lab">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker tabular" data-i18n="lab.kicker">04 / 1:1 像素台</div>
+            <h2 data-i18n="lab.h2">单个光电二极管的 12-bit 真值</h2>
+            <p class="section-sub" data-i18n="lab.sub">悬停读取真实 DN 数值，拖动比对零插值拜耳与去马赛克画面。</p>
+          </div>
+
+          <article class="surface-card pbench-card" data-pixel-bench>
+            <div class="pbench-head">
+              <h3 data-i18n="lab.benchTitle">LEICA X-U (Typ 113) · 12-bit RGGB</h3>
+              <span class="lab-badge is-cyan tabular" data-bench-window>120×60 PHOTOSITES · 1:1</span>
+            </div>
+
+            <div class="pbench-grid">
+              <div class="pbench-stage" data-bench-stage>
+                <img class="pbench-img" data-bench-decoded src="./assets/bench/pb_decoded.webp" alt="LEICA X-U (Typ 113) 12-bit Native RAW Decode" />
+                <span class="pbench-marker" data-bench-marker aria-hidden="true"></span>
+              </div>
+
+              <div class="pbench-right">
+                <div class="pbench-strip-head">
+                  <span><b class="is-mos">NATIVE RGGB</b> · ZERO DEMOSAIC</span>
+                  <span><b class="is-dec">DECODED</b> · CAMERA WB</span>
+                </div>
+
+                <div class="pbench-split" data-bench-split role="slider" tabindex="0"
+                     aria-label="原生拜耳与去马赛克分界线 (1:1)"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">
+                  <img class="pbench-split-mos" data-bench-split-mos src="./assets/bench/pb_patch_mos.webp" alt="1:1 Native RGGB Bayer Mosaic" />
+                  <img class="pbench-split-dec" data-bench-split-dec src="./assets/bench/pb_patch_dec.webp" alt="1:1 Demosaiced Camera WB" />
+                  <span class="pbench-probe" data-bench-probe></span>
+                  <button type="button" class="pbench-knife" data-bench-knife aria-label="拖动以移动去马赛克分界线">
+                    <span class="pbench-knife-grip" aria-hidden="true"><i></i><i></i></span>
+                  </button>
+                </div>
+
+                <div class="pbench-hud tabular">
+                  <div>
+                    <small>Photosite</small>
+                    <strong data-bench-xy>x1100 y1710</strong>
+                  </div>
+                  <div>
+                    <small>CFA</small>
+                    <div class="pbench-cfa-row">
+                      <strong data-bench-cfa data-cfa="R">R</strong>
+                      <span class="pbench-cfa" data-bench-cfa-grid aria-hidden="true"></span>
+                    </div>
+                  </div>
+                  <div>
+                    <small>12-bit DN</small>
+                    <strong data-bench-dn>—</strong>
+                  </div>
+                  <div>
+                    <small>Seam</small>
+                    <strong data-bench-seam-pos>48%</strong>
+                  </div>
+                </div>
+
+                <div class="pbench-meta tabular">
+                  <span data-bench-meta>LEICA X-U (Typ 113) · 12-bit · RGGB · 4944×3278</span>
+                  <span data-bench-wl>WL 4095 · BL 0</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Act 6: Four Core Engineering Boundaries + 1-Line Architecture -->
+      <section class="section reveal" id="features">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker tabular" data-i18n="cap.kicker">05 / 核心底座</div>
+            <h2 data-i18n="cap.h2">四项不妥协的工程边界</h2>
+          </div>
+
+          <div class="cap-grid" data-capabilities-grid></div>
+
+          <div class="arch-strip" aria-label="System Architecture">
+            <div class="arch-step is-lead">
+              <strong>Flutter UI</strong>
+              <span data-i18n="arch.s1">Liquid Glass · 3D 图层手牌</span>
+            </div>
+            <span class="arch-sep" aria-hidden="true">→</span>
+            <div class="arch-step">
+              <strong>Rust Core</strong>
+              <span data-i18n="arch.s2">C-ABI 线性光 · MTF 与本地检索</span>
+            </div>
+            <span class="arch-sep" aria-hidden="true">→</span>
+            <div class="arch-step">
+              <strong data-i18n="arch.s3t">隔离 Worker</strong>
+              <span data-i18n="arch.s3">独立进程 · 只读 RAW 解码</span>
+            </div>
+            <span class="arch-sep" aria-hidden="true">→</span>
+            <div class="arch-step">
+              <strong data-i18n="arch.s4t">双端工作流</strong>
+              <span data-i18n="arch.s4">Android · Windows LightCraft</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Note: Honest Project Overview & Upcoming Imaging Roadmap -->
+      <section class="section section-closing reveal" id="about">
+        <div class="container">
+          <div class="about-card">
+            <div class="about-head">
+              <div class="section-kicker" data-i18n="about.kicker">项目说明与路线图</div>
+              <h2 class="about-heading" data-i18n="about.h2">从光学验片到拍摄联动的离线影像工具</h2>
+            </div>
+
+            <div class="about-grid">
+              <div class="about-item">
+                <h3 data-i18n="about.i1t">原生解码与镜头评估</h3>
+                <p data-i18n="about.i1b">独立沙箱解包专业 RAW，绕过插值输出原生拜耳与 M2 均衡黑白，直接绘制四通道 SFR/MTF 曲线并支持像素级肉眼对比。</p>
+              </div>
+              <div class="about-item">
+                <h3 data-i18n="about.i2t">端侧检索与双端协同</h3>
+                <p data-i18n="about.i2b">高通 NPU 离线语义检索 + 门控中文 OCR 与 PC 伴侣卸载；Windows LightCraft 支持长按空格速览与 .xmp 旁路互通 Lightroom。</p>
+              </div>
+              <div class="about-item">
+                <h3 data-i18n="about.i3t">后续相机联动规划</h3>
+                <p data-i18n="about.i3b">联动相机模块与官改内置，落地多帧超分、单帧降噪、完整色彩管理流水线的哈苏色彩空间、对焦包围近摄与超高张数曝光包围 HDR。</p>
+              </div>
+            </div>
+
+            <p class="about-footnote" data-i18n="about.foot">
+              全程完全离线、零上传、绝不修改源文件；编辑与全链路 RAW 显影能力持续迭代完善中。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span data-i18n="footer.left">Lumina · 100% 离线光学图像查看器</span>
+        <span>Xiaomi 15 10-bit DNG · LEICA X-U 12-bit RAW · Château RAW</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
